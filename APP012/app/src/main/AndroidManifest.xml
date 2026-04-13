@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ✅ FIX 1: Thêm INTERNET permission để gọi Gemini API -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.APP01">
+        <!--
+            ✅ FIX 2: Đổi theme từ Theme.AppCompat.DayNight.NoActionBar
+            sang Theme.APP01 (dùng Theme.Material3) để MaterialCardView
+            trong activity_quiz.xml không bị crash khi inflate
+        -->
+
+        <!-- Activity launcher -->
+        <activity
+            android:name=".Activities.MenuActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Các activity khác -->
+        <activity android:name=".MainActivity"/>
+        <activity android:name=".Activities.SignUpActivity"/>
+        <activity android:name=".Activities.Categories.AddActivity"/>
+        <activity android:name=".Activities.Categories.EditActivity"/>
+
+        <activity android:name=".Fragments.QuizActivity" />
+        <activity android:name=".Fragments.ResultActivity" />
+        <activity android:name=".Fragments.LoadingActivity" />
+        <activity android:name=".Fragments.MainActivity" />
+
+    </application>
+
+</manifest>
